@@ -75,7 +75,8 @@ test('niveaux relevés dans le jeu : l\'appli retombe sur Speed et Input de l\'�
   // Captures du 2026-09-27 : BEAM 18 = 17,7/min, BRICK 14 = 3,76/min, TILE 3 = 1,8/h.
   // Mastery par défaut 0 (inputs déjà réduits par le jeu), Speed bonus 0.
   const CoinH = require('../coinh.js');
-  const game = { BEAM: [18, 17.7 * 60, 2140], BRICK: [14, 3.76 * 60, 457], TILE: [3, 1.8, 198] };
+  // PAINT 1 (capture 2026-11-25) : 5,6/semaine = 1 toutes les 30 h, 6 NAIL.
+  const game = { BEAM: [18, 17.7 * 60, 2140], BRICK: [14, 3.76 * 60, 457], TILE: [3, 1.8, 198], PAINT: [1, 5.6 / 168, 6] };
   for (const [name, [lvl, perHour, input1]] of Object.entries(game)) {
     const r = DATA.resources.find(x => x.name === name);
     assert.strictEqual(r.level, lvl, `${name} : niveau actuel`);

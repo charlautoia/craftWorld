@@ -107,7 +107,7 @@ CURRENT_LEVELS = {
     "SEAWATER": 30, "ALGAE": 20, "OXYGEN": 20, "GAS": 15, "FUEL": 15, "OIL": 10,
     "HEAT": 29, "LAVA": 19, "GLASS": 5, "SULFUR": 2, "FIBERGLASS": 2, "CERAMICS": 10,
     "STONE": 8, "STEAM": 1, "CEMENT": 9, "ACID": 5, "PLASTICS": 4, "ENERGY": 5,
-    "HYDROGEN": 5, "DYNAMITE": 5, "BEAM": 18, "BRICK": 14, "TILE": 3,
+    "HYDROGEN": 5, "DYNAMITE": 5, "BEAM": 18, "BRICK": 14, "TILE": 3, "PAINT": 1,
 }
 
 # Speed bonus de production par usine (relevé dans le jeu, écran Workshop) ; coin/h via (1 + bonus).
@@ -359,6 +359,9 @@ GAME_LEVELS = {
               (15, 116, "1:00:00", "BEAM", 564, "CLAY", 678, 102.9, 1095, 225)],
     "TILE": [(3, 3, "3:20:00", "BRICK", 198, "HEAT", 6, 100, 4500, 5000),
              (4, 4, "3:30:00", "BRICK", 264, "HEAT", 8, 100, 6000, 5000)],
+    # Relevé du 2026-11-25 : 1j6h affiché (5,6/semaine), niveau 2 = -6h ; inputs/output/power inchangés au niveau 2.
+    "PAINT": [(1, 1, "60:00:00", "NAIL", 6, "GAS", 2, 100, 100000, 624600),
+              (2, 1, "48:00:00", "NAIL", 6, "GAS", 2, 100, 100000, 624600)],
 }
 GAME_MASTERY = {n: 0 for n in GAME_LEVELS}   # inputs relevés déjà réduits par le yield du jeu
 
