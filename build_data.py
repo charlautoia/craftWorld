@@ -108,6 +108,7 @@ CURRENT_LEVELS = {
     "HEAT": 29, "LAVA": 19, "GLASS": 5, "SULFUR": 2, "FIBERGLASS": 2, "CERAMICS": 10,
     "STONE": 8, "STEAM": 1, "CEMENT": 9, "ACID": 5, "PLASTICS": 4, "ENERGY": 5,
     "HYDROGEN": 5, "DYNAMITE": 5, "BEAM": 18, "BRICK": 14, "TILE": 3, "PAINT": 1,
+    "NAIL": 2, "NEST": 5,
 }
 
 # Speed bonus de production par usine (relevé dans le jeu, écran Workshop) ; coin/h via (1 + bonus).
@@ -353,12 +354,16 @@ def parse_townhall(rows):
 #  - Coût d'upgrade : payé avec un objet (bannière rouge) sans pool -> non repris.
 # (niveau, output, durée de base, input1, qté1, input2, qté2, yield %, power, xp/unité)
 GAME_LEVELS = {
-    "BEAM": [(18, 443, "0:50:00", "LUMBER", 2140, None, None, 103.7, 837, 50),
-             (19, 509, "0:55:00", "LUMBER", 2459, None, None, 103.7, 952, 50)],
-    "BRICK": [(14, 94, "0:50:00", "BEAM", 457, "CLAY", 549, 102.9, 896, 225),
-              (15, 116, "1:00:00", "BEAM", 564, "CLAY", 678, 102.9, 1095, 225)],
-    "TILE": [(3, 3, "3:20:00", "BRICK", 198, "HEAT", 6, 100, 4500, 5000),
-             (4, 4, "3:30:00", "BRICK", 264, "HEAT", 8, 100, 6000, 5000)],
+    # Relevé du 2026-11-27 : yields montés -> inputs affichés plus bas (durées, outputs, power, XP inchangés).
+    "BEAM": [(18, 443, "0:50:00", "LUMBER", 2120, None, None, 104.6, 837, 50),
+             (19, 509, "0:55:00", "LUMBER", 2436, None, None, 104.6, 952, 50)],
+    "BRICK": [(14, 94, "0:50:00", "BEAM", 454, "CLAY", 544, 103.7, 896, 225),
+              (15, 116, "1:00:00", "BEAM", 561, "CLAY", 672, 103.7, 1095, 225)],
+    "TILE": [(3, 3, "3:20:00", "BRICK", 195, "HEAT", 5.88, 102, 4500, 5000),
+             (4, 4, "3:30:00", "BRICK", 259.7, "HEAT", 7.84, 102, 6000, 5000)],
+    # Relevé du 2026-11-27 : 4h30 affichées (10,7/jour), BEAM « 1,36k », power « 20k » arrondis par le jeu.
+    "NAIL": [(2, 2, "9:00:00", "BEAM", 1360, "STEEL", 3.92, 102, 20000, 165000),
+             (3, 3, "9:15:00", "BEAM", 2037, "STEEL", 5.88, 102, 29880, 165000)],
     # Relevé du 2026-11-25 : 1j6h affiché (5,6/semaine), niveau 2 = -6h ; inputs/output/power inchangés au niveau 2.
     "PAINT": [(1, 1, "60:00:00", "NAIL", 6, "GAS", 2, 100, 100000, 624600),
               (2, 1, "48:00:00", "NAIL", 6, "GAS", 2, 100, 100000, 624600)],
