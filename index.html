@@ -129,11 +129,11 @@
         <table id="renta-table">
           <thead>
             <tr>
-              <th onclick="sortRenta('name')">Ressource</th>
-              <th onclick="sortRenta('coinh')">coin/h</th>
-              <th onclick="sortRenta('coinkp')">coin/kpow</th>
-              <th onclick="sortRenta('prix_live')">coin</th>
-              <th onclick="sortRenta('d24')">24h</th>
+              <th>Ressource</th>
+              <th>coin/h</th>
+              <th>coin/kpow</th>
+              <th>coin</th>
+              <th>24h</th>
               <th>Mastery</th>
               <th>Speed bonus</th>
               <th title="J'achète les inputs au marché → taxe d'achat appliquée">Achat</th>
@@ -487,6 +487,9 @@
       document.body.appendChild(s2);
     };
     document.body.appendChild(s1);
+    var s3 = document.createElement('script');   // tri des tableaux par clic sur l'en-tête
+    s3.src = 'tablesort.js' + v;
+    document.body.appendChild(s3);
   })();
 </script>
 <div id="tip"></div>

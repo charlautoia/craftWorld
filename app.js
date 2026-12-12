@@ -3,7 +3,6 @@ let livePrice = {};      // pool → price
 let taxPct = 3.5;        // taxe de vente globale en % (configurable) → facteur de vente = 1 − taxPct/100
 let buyTaxPct = 3.5;     // taxe d'achat globale en % (configurable) → facteur d'achat = 1 + buyTaxPct/100
 let customOrder = null;  // ordre manuel des lignes (array de noms) ; null = ordre du jeu (data.json)
-let rentaSort = { key: 'game', dir: 1 };   // 'game' = ordre du jeu (ordre de data.json), non trié
 
 // ── Utilities ────────────────────────────────────────────────────────────────
 const fmt = (v, d=4) => v == null ? '—' : Number(v).toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: d });
@@ -40,18 +39,6 @@ function showTab(tab) {
 }
 
 // ── Renta ────────────────────────────────────────────────────────────────────
-function sortRenta(key) {
-  if (rentaSort.key === key) rentaSort.dir *= -1;
-  else { rentaSort.key = key; rentaSort.dir = 1; }
-  document.querySelectorAll('#renta-table th').forEach(th => {
-    th.classList.remove('sorted-asc', 'sorted-desc');
-  });
-  const thIdx = ['name','coinh','coinkp','prix_live','d24','mastery','bonus','buy','sell','pool'].indexOf(key);
-  const ths = document.querySelectorAll('#renta-table th');
-  if (thIdx >= 0) ths[thIdx].classList.add(rentaSort.dir === 1 ? 'sorted-asc' : 'sorted-desc');
-  renderRenta();
-}
-
 // ── coin/h ─────────────────────────────────────────────────────────────────────
 let factoryLevel = {};   // ressource → niveau d'usine choisi
 let mastery = {};        // ressource → bonus Mastery en % (s'ajoute au yield du niveau, réduit les inputs ; défaut 5.3)
@@ -221,22 +208,6 @@ function renderRenta() {
     return true;
   });
 
-  if (rentaSort.key !== 'game') {          // 'game' = ordre manuel (customOrder) ou ordre du jeu (data.json)
-    rows.sort((a, b) => {
-      const k = rentaSort.key;
-      const pick = r => k === 'prix_live' ? (livePrice[r.pool] ?? null)
-                      : k === 'coinh' ? (coinPerHour(r.name) ?? null)
-                      : k === 'coinkp' ? (coinPerKPower(r.name) ?? null)
-                      : k === 'd24' ? (dayVar[r.pool] ?? null) : r[k];
-      let av = pick(a), bv = pick(b);
-      if (av == null && bv == null) return 0;
-      if (av == null) return 1;
-      if (bv == null) return -1;
-      if (typeof av === 'string') return av.localeCompare(bv) * rentaSort.dir;
-      return (av - bv) * rentaSort.dir;
-    });
-  }
-
   document.getElementById('renta-count').textContent = `${rows.length} ressources`;
 
   // Dégradé rouge→vert de coin/h et coin/kpow : valeurs + plages (EARTH exclu).
@@ -313,8 +284,7 @@ function onDragEnd() {
   customOrder = orderedResources().map(r => visibleSet.has(r.name) ? visibleNew[vi++] : r.name);
   try { localStorage.setItem(LS_ORDER, JSON.stringify(customOrder)); } catch (_) {}
 
-  rentaSort.key = 'game';   // l'ordre manuel devient la vue par défaut
-  document.querySelectorAll('#renta-table th').forEach(th => th.classList.remove('sorted-asc', 'sorted-desc'));
+  TableSort.reset(document.getElementById('renta-table'));   // l'ordre manuel devient la vue par défaut
   renderRenta();
 }
 
